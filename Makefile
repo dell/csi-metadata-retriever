@@ -1,7 +1,7 @@
 # Copyright © 2022-2026 Dell Inc. or its subsidiaries. All Rights Reserved.
 #
 # Dell Technologies, Dell and other trademarks are trademarks of Dell Inc.
-# or its subsidiaries. Other trademarks may be trademarks of their respective 
+# or its subsidiaries. Other trademarks may be trademarks of their respective
 # owners.
 
 
@@ -34,6 +34,9 @@ check: gosec
 
 gosec:
 	gosec -quiet -log gosec.log -out=gosecresults.csv -fmt=csv ./...
+
+unit-test:
+	@bash -c 'eval "$$(cd ../.. && tools/get-project-ci-params.sh csi-metadata-retriever)"; GITHUB_OUTPUT=/dev/null ../../.github/actions/go-code-tester/entrypoint.sh "$$CODE_COVERAGE_TARGET" "." "$$SKIP_LIST" "true" "$$SKIP_TEST" "$$RUN_TEST" "$$EXCLUDE_DIRECTORIES"'
 
 test:
 	rm -rf /tmp/csi_retriever_test.sock

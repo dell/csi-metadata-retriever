@@ -13,7 +13,6 @@
 # some arguments that must be supplied
 ARG GOIMAGE
 ARG BASEIMAGE
-ARG VERSION="1.14.0"
 
 # Stage to build the driver
 FROM $GOIMAGE as builder
@@ -26,13 +25,14 @@ RUN make build
 # Stage to build the driver image
 FROM $BASEIMAGE AS final
 ARG VERSION
+ARG RELEASE
 COPY --from=builder /go/src/csi-metadata-retriever /
 LABEL vendor="Dell Technologies" \
       maintainer="Dell Technologies" \
       name="csi-metadata-retriever" \
       summary="CSI Metadata Retriever sidecar" \
       description="CSI Metadata Retriever sidecar for metadata retrieval via the Kubernetes API" \
-      release="1.17.0" \
+      release=$RELEASE \
       version=$VERSION \
       license="Apache-2.0"
 COPY licenses /licenses
